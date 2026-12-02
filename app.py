@@ -64,7 +64,7 @@ async def analyze_email(file: UploadFile = File(...)):
         return JSONResponse(status_code=500, content={"error": str(e)})
 
 from fastapi.staticfiles import StaticFiles
-app.mount("/", StaticFiles(directory="frontend", html=True), name="frontend")
+app.mount("/", StaticFiles(directory=".", html=True), name="frontend")
 
 if __name__ == "__main__":
     import uvicorn
